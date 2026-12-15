@@ -14,6 +14,7 @@ dependencies = [
 
 [project.scripts]
 fpl-collect = "fpl_assistant.collector.cli:main"
+fpl-chatbot-sample = "fpl_assistant.evaluation.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
