@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from fpl-assistant!")
+"""FPL assistant: predicts who will play, recommends picks, and keeps a checkable record."""

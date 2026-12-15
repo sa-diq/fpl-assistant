@@ -1,16 +1,19 @@
 [project]
 name = "fpl-assistant"
 version = "0.1.0"
-description = "FPL assistant for Sadiq B"
+description = "Predicts who will play in FPL, recommends picks, and keeps a checkable record."
 readme = "README.md"
 authors = [
     { name = "sa-diq", email = "ballosadiq@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
-fpl-assistant = "fpl_assistant:main"
+fpl-collect = "fpl_assistant.collector.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
@@ -28,3 +31,6 @@ target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+scratch/
+# Collector output: FPL data is never committed to this public repo (decision D5)
+data/
