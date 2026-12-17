@@ -62,4 +62,6 @@ def test_prompt_lists_every_player_with_club():
     sample = draw_sample(population(), gameweek=16)
     text = prompt_text(sample, {t: f"Club{t}" for t in range(1, 21)}, "19 December 2026 11:00 UTC")
     assert "Gameweek 16" in text
-    assert sum(line.startswith("- ") for line in text.splitlines()) == 20
+    assert "player_id,starts,probability,reason,source" in text
+    player_lines = [line for line in text.splitlines() if line.split(":")[0].isdigit()]
+    assert len(player_lines) == 20

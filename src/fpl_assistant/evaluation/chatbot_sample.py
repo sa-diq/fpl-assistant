@@ -69,17 +69,24 @@ def draw_sample(population: Sequence[Member], gameweek: int) -> ChatbotSample:
 
 
 def prompt_text(sample: ChatbotSample, team_names: dict[int, str], deadline_text: str) -> str:
-    """The fixed question asked every gameweek. Only the player list and dates change."""
-    lines = [f"- {m.web_name} ({team_names.get(m.team, '?')})" for m in sample.players]
+    """The fixed question asked every gameweek. Only the player list and dates change.
+
+    The answer is requested as a CSV block keyed by player id, so it can be scored by code
+    without anyone retyping it (decision D23). The full reply is kept as evidence.
+    """
+    lines = [f"{m.player_id}: {m.web_name} ({team_names.get(m.team, '?')})" for m in sample.players]
     return "\n".join(
         [
             "For each Premier League player below, will he be in his club's starting "
             f"eleven for their next Premier League match (FPL Gameweek {sample.gameweek}, "
             f"deadline {deadline_text})?",
             "",
-            "Search for the latest team news before answering. Reply with one table with "
-            "these columns: player, club, starts (Yes or No), probability of starting "
-            "(0 to 100 percent), one-line reason, source link.",
+            "Search for the latest team news before answering. Give your answer as one CSV "
+            "code block with exactly these columns:",
+            "player_id,starts,probability,reason,source",
+            "where player_id is the number before each name, starts is Yes or No, "
+            "probability is your chance that he starts from 0 to 100, reason is one short "
+            "line without commas, and source is a link. One row per player, in this order.",
             "",
             *lines,
         ]
