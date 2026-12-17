@@ -10,7 +10,7 @@ Fantasy Premier League managers lose points every week by picking players who en
 
 The collector saves FPL's player data before each deadline and the results after each gameweek, so predictions can later be checked against what happened.
 
-- Runs hourly; saves every 6 hours, every hour within 24 hours of a deadline, and the full response within 3 hours of one
+- Triggered about once an hour; saves when the last save is older than 6 hours, or 1 hour within 24 hours of a deadline, plus the full response hourly within 3 hours of one. The rule uses time since the last save, not the clock, because scheduled runs arrive late or not at all
 - Checks every response before using it: at least 500 players, every kept field present with the right type, and chance-of-playing not blank for everyone
 - Keeps the full response even when a check fails, so nothing collected is lost
 - Raw FPL data is stored in a separate private repository, because the Premier League's terms restrict redistributing it. This repository holds code and, later, the project's own predictions and results

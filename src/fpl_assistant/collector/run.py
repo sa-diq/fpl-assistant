@@ -48,7 +48,8 @@ def run(
         _log(data_dir, snapshot_utc, None, [evidence], "check_failed")
         raise
 
-    decision = plan(now, checked.events, force=force)
+    last_slim, last_raw = storage.last_saves(data_dir / "manifest.csv")
+    decision = plan(now, checked.events, last_slim, last_raw, force=force)
     result = RunResult(plan=decision, warnings=checked.warnings)
 
     if decision.save_raw:

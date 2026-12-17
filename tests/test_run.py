@@ -53,13 +53,22 @@ def test_results_are_fetched_only_once(tmp_path):
     assert source.calls == ["bootstrap"]
 
 
-def test_skip_hour_writes_nothing(tmp_path):
+def test_run_soon_after_a_save_writes_nothing(tmp_path):
     bootstrap = make_bootstrap()
     for event in bootstrap["events"]:
         event["finished"] = False
-    result = run(FakeSource(bootstrap), tmp_path, utc("2026-12-14T07:00:00"), pause=no_pause)
+    source = FakeSource(bootstrap)
+    run(source, tmp_path, utc("2026-12-14T07:00:00"), pause=no_pause)
+    result = run(source, tmp_path, utc("2026-12-14T08:00:00"), pause=no_pause)
     assert result.files_written == []
-    assert not (tmp_path / "manifest.csv").exists()
+    assert len((tmp_path / "manifest.csv").read_text().splitlines()) == 2  # header + 1 save
+
+
+def test_late_run_saves_based_on_last_save_not_clock_hour(tmp_path):
+    source = FakeSource(make_bootstrap())
+    run(source, tmp_path, utc("2026-12-16T06:58:00"), pause=no_pause)
+    result = run(source, tmp_path, utc("2026-12-16T17:58:00"), pause=no_pause)
+    assert [path.name for path in result.files_written] == ["1758Z_players.csv.gz"]
 
 
 def test_failed_check_keeps_raw_response_as_evidence(tmp_path):

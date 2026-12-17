@@ -60,6 +60,27 @@ def append_manifest(path: Path, row: dict[str, Any]) -> None:
         writer.writerow({key: _cell(row.get(key)) for key in MANIFEST_FIELDS})
 
 
+def last_saves(manifest: Path) -> tuple[datetime | None, datetime | None]:
+    """When the last slim snapshot and the last raw response were saved, from the manifest.
+
+    The manifest is the collector's own record, committed with the data, so this works the
+    same on a laptop and on a fresh GitHub runner.
+    """
+    if not manifest.exists():
+        return None, None
+    last_slim: datetime | None = None
+    last_raw: datetime | None = None
+    with manifest.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            when = datetime.fromisoformat(row["snapshot_utc"].replace("Z", "+00:00"))
+            saved = row.get("saved") or ""
+            if "_players.csv.gz" in saved:
+                last_slim = max(filter(None, (last_slim, when)))
+            if "_bootstrap.json.gz" in saved:
+                last_raw = max(filter(None, (last_raw, when)))
+    return last_slim, last_raw
+
+
 def snapshot_path(data_dir: Path, now: datetime) -> Path:
     return data_dir / "snapshots" / f"{now:%Y-%m-%d}" / f"{now:%H%M}Z_players.csv.gz"
 
