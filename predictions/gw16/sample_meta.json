@@ -1,0 +1,17 @@
+{
+  "gameweek": 16,
+  "deadline_utc": "2026-12-19T11:00:00Z",
+  "drawn_at_utc": "2026-12-19T07:38:31Z",
+  "seed": 16,
+  "recent_gameweeks_for_regulars": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "population_size": {
+    "flagged": 100,
+    "regular": 226
+  },
+  "notes": []
+}

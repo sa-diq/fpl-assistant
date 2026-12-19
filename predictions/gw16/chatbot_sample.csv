@@ -1,0 +1,21 @@
+player_id,web_name,club,position,group
+384,Donnarumma,Man City,GK,regular
+496,Kinsky,Spurs,GK,regular
+469,N.Williams,Nott'm Forest,DEF,regular
+254,Robinson,Fulham,DEF,regular
+391,Gvardiol,Man City,DEF,regular
+155,Enzo,Man City,MID,regular
+339,Longstaff,Leeds,MID,regular
+13,Rice,Arsenal,MID,regular
+379,Isak,Liverpool,FWD,regular
+194,Thomas-Asante,Coventry City,FWD,regular
+297,Gyabi,Hull City,MID,flagged
+545,Sadiki,Sunderland,MID,flagged
+635,Larsson,Fulham,MID,flagged
+19,Zubimendi,Arsenal,MID,flagged
+331,Gudmundsson,Leeds,DEF,flagged
+542,E.Le Fée,Sunderland,MID,flagged
+332,Justin,Leeds,DEF,flagged
+218,Doucouré,Crystal Palace,MID,flagged
+535,Alderete,Sunderland,DEF,flagged
+553,Isidor,Sunderland,FWD,flagged
